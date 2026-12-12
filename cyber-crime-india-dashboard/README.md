@@ -23,8 +23,6 @@ Understand how cyber crime cases vary across Indian States/UTs and how they chan
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/cyber-crime-india-dashboard/requirements.txt
 jupyter lab Practice/cyber-crime-india-dashboard/notebook.ipynb
 streamlit run Practice/cyber-crime-india-dashboard/app.py
