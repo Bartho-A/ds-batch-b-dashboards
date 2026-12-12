@@ -38,7 +38,36 @@ def load_metrics():
 @st.cache_resource
 def load_model():
     p = ART / "model.joblib"
-    return joblib.load(p) if p.exists() else None
+    if p.exists():
+        try:
+            return joblib.load(p)
+        except Exception:
+            # Fall back to retraining when the saved artifact is incompatible
+            # with the deployed Python/scikit-learn version.
+            pass
+    # Train a lightweight pre-match model from bundled data (no leakage).
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder
+
+    df_train = load().dropna(subset=["result"]).copy()
+    features = ["home_team", "away_team", "weather", "is_home_team_fav", "is_derby_match",
+                "attendance", "referee", "month", "dow", "hour"]
+    cat = ["home_team", "away_team", "weather", "referee", "is_home_team_fav", "is_derby_match"]
+    num = ["attendance", "month", "dow", "hour"]
+    X = df_train[features]
+    y = df_train["result"]
+    pre = ColumnTransformer([
+        ("cat", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")),
+                          ("oh", OneHotEncoder(handle_unknown="ignore"))]), cat),
+        ("num", Pipeline([("imputer", SimpleImputer(strategy="median"))]), num),
+    ])
+    model = Pipeline([("pre", pre), ("model", RandomForestClassifier(
+        n_estimators=400, random_state=42, min_samples_leaf=2, n_jobs=-1))])
+    model.fit(X, y)
+    return model
 
 df = load()
 metrics = load_metrics()
