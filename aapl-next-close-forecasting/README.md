@@ -27,9 +27,6 @@ Forecast the next trading day's closing price for AAPL using historical OHLCV an
 - Next steps: predict **returns/log-returns** instead of price level, add walk-forward CV, and add lag/volatility features.
 
 ## How to run
-```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/aapl-next-close-forecasting/requirements.txt
 jupyter lab Practice/aapl-next-close-forecasting/notebook.ipynb
 streamlit run Practice/aapl-next-close-forecasting/app.py
