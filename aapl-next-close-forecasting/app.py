@@ -43,7 +43,22 @@ def load_pred():
 @st.cache_resource
 def load_model():
     p = ART / "model.joblib"
-    return joblib.load(p) if p.exists() else None
+    if p.exists():
+        try:
+            return joblib.load(p)
+        except Exception:
+            pass
+    # Fallback: train a simple model if artifact can't be loaded in this runtime.
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import StandardScaler
+    df_train = load().dropna().copy()
+    features = ["Close","High","Low","Open","Volume","SMA_7","SMA_21","RSI","Pct_Change"]
+    X = df_train[features]
+    y = df_train["Next_Close"]
+    model = Pipeline([("scaler", StandardScaler()), ("model", Ridge(alpha=1.0))])
+    model.fit(X, y)
+    return model
 
 df = load()
 metrics = load_metrics()

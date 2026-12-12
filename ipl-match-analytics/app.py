@@ -34,7 +34,35 @@ def load_metrics():
 @st.cache_resource
 def load_model():
     p = ART / "model.joblib"
-    return joblib.load(p) if p.exists() else None
+    if p.exists():
+        try:
+            return joblib.load(p)
+        except Exception:
+            pass
+    # Fallback: retrain a lightweight pre-match model from bundled data.
+    from sklearn.compose import ColumnTransformer
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder
+    df_train = load().copy()
+    df_train = df_train[~((df_train["result"] == "no result") & (df_train["winner"].isna()))].copy()
+    df_train["toss_winner_is_team1"] = (df_train["toss_winner"] == df_train["team1"]).astype(int)
+    df_train["city"] = df_train["city"].fillna("Unknown")
+    df_train["venue"] = df_train["venue"].fillna("Unknown")
+    features = ["season","city","team1","team2","toss_winner","toss_decision","venue","toss_winner_is_team1"]
+    X = df_train[features]
+    y = (df_train["winner"] == df_train["team1"]).astype(int)
+    cat = ["city","team1","team2","toss_winner","toss_decision","venue"]
+    num = ["season","toss_winner_is_team1"]
+    pre = ColumnTransformer([
+        ("cat", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")),
+                          ("oh", OneHotEncoder(handle_unknown="ignore"))]), cat),
+        ("num", Pipeline([("imputer", SimpleImputer(strategy="median"))]), num),
+    ])
+    model = Pipeline([("pre", pre), ("model", LogisticRegression(max_iter=2000))])
+    model.fit(X, y)
+    return model
 
 df = load()
 metrics = load_metrics()
