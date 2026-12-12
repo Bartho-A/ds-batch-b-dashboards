@@ -27,8 +27,6 @@ Predict football match outcome (Win / Draw / Loss) from match context.
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/football-match-outcome/requirements.txt
 jupyter lab Practice/football-match-outcome/notebook.ipynb
 streamlit run Practice/football-match-outcome/app.py
