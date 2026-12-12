@@ -28,8 +28,6 @@ Explore IPL match outcomes (2008–2016) and build a leak-safe pre-match model t
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/ipl-match-analytics/requirements.txt
 jupyter lab Practice/ipl-match-analytics/notebook.ipynb
 streamlit run Practice/ipl-match-analytics/app.py
