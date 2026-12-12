@@ -1,0 +1,41 @@
+{
+  "best_model": "random_forest",
+  "target": "result",
+  "split": "stratified 80/20",
+  "features": [
+    "home_team",
+    "away_team",
+    "weather",
+    "is_home_team_fav",
+    "is_derby_match",
+    "attendance",
+    "referee",
+    "month",
+    "dow",
+    "hour"
+  ],
+  "results": {
+    "dummy_most_frequent": {
+      "accuracy": 0.337,
+      "f1_macro": 0.1680378957865869
+    },
+    "logistic_regression": {
+      "accuracy": 0.309,
+      "f1_macro": 0.3086482072429763
+    },
+    "random_forest": {
+      "accuracy": 0.335,
+      "f1_macro": 0.33445351634337994
+    }
+  },
+  "leakage_check": {
+    "accuracy": 0.319,
+    "f1_macro": 0.31865822249584985,
+    "note": "Uses post-match goals_scored + possession (LEAKY) - for illustration only; NOT used for the app/model."
+  },
+  "notes": [
+    "goals_scored and possession excluded as post-match leakage.",
+    "Attendance cleaned from formatted strings; datetime parsed (mixed formats).",
+    "Pre-match outcome is noisy; modest accuracy expected."
+  ]
+}

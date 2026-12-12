@@ -1,0 +1,38 @@
+{
+  "best_model": "ridge",
+  "target": "Next_Close",
+  "split": "chronological 80/20",
+  "features": [
+    "Close",
+    "High",
+    "Low",
+    "Open",
+    "Volume",
+    "SMA_7",
+    "SMA_21",
+    "RSI",
+    "Pct_Change"
+  ],
+  "results": {
+    "naive_close": {
+      "mae": 2.233685478696742,
+      "rmse": 2.9570199350512585,
+      "r2": 0.9477344488356204
+    },
+    "ridge": {
+      "mae": 2.369206720694742,
+      "rmse": 3.0649032537669916,
+      "r2": 0.9438511882096501
+    },
+    "random_forest": {
+      "mae": 14.780022265399545,
+      "rmse": 18.731337703782494,
+      "r2": -1.0972230261076739
+    }
+  },
+  "notes": [
+    "Junk header row removed; dates parsed; sorted chronologically.",
+    "Naive baseline predicts next close = current close.",
+    "No shuffle/time leakage."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "best_model": "logistic_regression",
+  "target": "team1_win",
+  "split": "train seasons 2008-2015, test season 2016",
+  "features": [
+    "season",
+    "city",
+    "team1",
+    "team2",
+    "toss_winner",
+    "toss_decision",
+    "venue",
+    "toss_winner_is_team1"
+  ],
+  "results": {
+    "dummy_most_frequent": {
+      "accuracy": 0.6833333333333333,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "train_n": 514,
+      "test_n": 60
+    },
+    "logistic_regression": {
+      "accuracy": 0.6333333333333333,
+      "f1": 0.45,
+      "roc_auc": 0.5198973042362003,
+      "train_n": 514,
+      "test_n": 60
+    },
+    "random_forest": {
+      "accuracy": 0.5166666666666667,
+      "f1": 0.43137254901960786,
+      "roc_auc": 0.4788189987163029,
+      "train_n": 514,
+      "test_n": 60
+    }
+  },
+  "notes": [
+    "No-result matches without winner dropped (3).",
+    "Post-match/leaky columns excluded (winner, win_by_runs/wickets, player_of_match, result, umpires, dl_applied).",
+    "Modest accuracy is expected: match outcomes are noisy."
+  ]
+}

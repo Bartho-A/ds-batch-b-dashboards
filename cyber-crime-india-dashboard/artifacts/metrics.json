@@ -1,0 +1,15 @@
+{
+  "rows": 29,
+  "years": [
+    2016,
+    2017,
+    2018
+  ],
+  "total_cases_2016": 12187,
+  "total_cases_2017": 21593,
+  "total_cases_2018": 27004,
+  "national_growth_2016_2018_pct": 121.58,
+  "top_state_by_cases_2018": "Uttar Pradesh",
+  "top_state_by_rate_2018": "Karnataka",
+  "largest_absolute_increase_state": "Karnataka"
+}
